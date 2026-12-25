@@ -109,4 +109,6 @@ The people and the winter garden are made up.
 
 The San Carlos Star är ett julmysterium för ungefär åtta personer som spelar tillsammans hemma i ungefär en timme. Berättelsen visas på en stor skärm, och allas telefoner ringer och får sms och ledtrådar. Ni letar också efter sex papperskort som värden har gömt. Spelet är på enkel engelska, men ni kan svara på svenska.
 
+📄 [Presentation av spelet på svenska (PDF, 12 sidor)](docs/the-san-carlos-star-presentation.pdf)
+
 Prova på din egen dator med stegen under [Try it in five minutes](#try-it-in-five-minutes). Portkoden är 1234. För en riktig spelkväll lägger du upp en egen kopia med Supabase och Vercel, se [Put it online](#put-it-online-for-your-own-evening). Vill du spela själv? Öppna då inte mappen `story`, för där finns lösningen.
