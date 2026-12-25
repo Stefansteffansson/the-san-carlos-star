@@ -1,0 +1,112 @@
+/* The player's page looks like a phone. On a real phone it fills the screen, on a computer it gets a frame. */
+body:has(main.phone) { overflow: hidden; background: #06100b; }
+main.phone { max-width: none; padding: 0; height: 100vh; height: 100dvh; display: grid; place-items: center; }
+.device { position: relative; width: 100%; height: 100%; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); font-family: system-ui, sans-serif; line-height: 1.4; }
+.device .prose { font-family: Georgia, serif; line-height: 1.5; }
+@media (min-width: 600px) and (min-height: 600px) {
+  .device { width: 413px; height: min(100%, 864px); border: 10px solid #05080a; border-radius: 44px; box-shadow: 0 0 0 2px #3a4a43, 0 20px 60px #000; }
+}
+
+.status { position: relative; z-index: 3; flex: none; display: flex; justify-content: space-between; padding: calc(6px + env(safe-area-inset-top)) 22px 6px; font-size: 14px; font-weight: 600; text-shadow: 0 1px 3px #000; pointer-events: none; }
+.home, .open-app { flex: 1; min-height: 0; }
+.home-button { position: relative; z-index: 2; flex: none; align-self: center; width: 180px; min-height: 0; height: calc(28px + env(safe-area-inset-bottom)); padding: 0; background: none; }
+.home-button::after { content: ''; display: block; width: 130px; height: 5px; margin: 0 auto env(safe-area-inset-bottom); border-radius: 3px; background: var(--text); }
+
+.wallpaper { position: absolute; inset: 0; z-index: -1; background: linear-gradient(#17382a, #0a1a12); }
+.wallpaper .picture { width: 100%; height: 100%; object-fit: cover; border-radius: 0; margin: 0; filter: brightness(.6); }
+.lock { position: absolute; inset: 0; z-index: 2; isolation: isolate; width: 100%; border-radius: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 80px 20px calc(48px + env(safe-area-inset-bottom)); background: none; color: var(--text); font-weight: 500; text-shadow: 0 1px 6px #000; }
+.clock { font-size: 84px; line-height: 1; font-weight: 300; }
+.waiting { flex: 1; display: grid; align-content: start; gap: 8px; width: 100%; margin-top: 28px; }
+.waiting span { padding: 12px 16px; border-radius: 16px; background: #0f2119cc; text-align: left; }
+.lock > strong { animation: breathe 2.4s infinite; }
+
+.home { isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 18px 20px; overflow-y: auto; }
+.widget { display: grid; gap: 4px; padding: 16px 18px; border-radius: 22px; background: #0f2119d9; color: var(--text); text-align: left; font-weight: normal; }
+.widget strong { font-size: 22px; }
+.widget span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+/* Your own name and photo, above the icons. */
+.myself { display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 10px; border-radius: 22px; background: #0f2119d9; color: var(--text); text-align: left; font-weight: normal; }
+.myself > :nth-child(2) { flex: 1; min-width: 0; display: grid; }
+.myself strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.myself .face { width: 44px; height: 44px; }
+.myself img { width: 100%; height: 100%; object-fit: cover; }
+/* A small iPhone with the browser bars showing. */
+@media (max-height: 600px) {
+  .home { padding-block: 8px; gap: 12px; }
+  .icons { row-gap: 10px; }
+  .icon { width: 54px; height: 54px; font-size: 28px; }
+  .lock { padding-top: 56px; }
+  .call { padding-block: 44px 24px; }
+  .call .face { width: 92px; height: 92px; font-size: 40px; }
+}
+.icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 8px; }
+.icons button { display: grid; justify-items: center; gap: 6px; min-width: 0; padding: 0; background: none; color: var(--text); font-size: 13px; font-weight: 500; text-shadow: 0 1px 4px #000; }
+.icon { position: relative; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 16px; font-size: 32px; background: linear-gradient(#35604b, #1b3a2c); box-shadow: 0 3px 8px #0008; text-shadow: none; }
+.icon-messages { background: linear-gradient(#6fdc7a, #1f9a3d); }
+.icon-calls { background: linear-gradient(#f4e3c0, #c49b45); }
+.icon-camera { background: linear-gradient(#d9dde2, #8a929c); }
+.icon-gallery { background: linear-gradient(#ffffff, #d8c7f0); }
+.icon-clues { background: linear-gradient(#5fb2ff, #1c5fb8); }
+.icon-people { background: linear-gradient(#b0384a, #641525); }
+.icon-guests { background: linear-gradient(#e8bd5a, #a97b2c); }
+.badge { flex: none; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: #d3222f; color: #fff; font-size: 14px; line-height: 24px; text-align: center; }
+.icon .badge { position: absolute; top: -7px; right: -7px; }
+
+.open-app { display: flex; flex-direction: column; }
+.open-app header { flex: none; display: flex; align-items: center; gap: 4px; padding: 0 12px 6px 4px; border-bottom: 1px solid #ffffff1f; }
+.open-app h1 { margin: 0; font-size: 21px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.open-app .back { min-width: 48px; padding: 0; background: none; color: var(--gold); font-size: 38px; line-height: 1; }
+.app { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px 20px; }
+.app .row { flex-wrap: wrap; }
+.app form.row { flex-wrap: nowrap; }
+
+.who { display: flex; align-items: center; gap: 12px; }
+.who > :nth-child(2) { flex: 1; min-width: 0; display: grid; }
+.card.who small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who.unread small { color: var(--text); font-weight: 600; }
+.face { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; background: #35604b; font-size: 22px; font-weight: 600; }
+.face .picture { width: 100%; height: 100%; object-fit: cover; object-position: top; margin: 0; border-radius: 0; }
+
+.app-messages:has(.chat:not([hidden])) { padding: 0; overflow: hidden; }
+.chat { height: 100%; display: flex; flex-direction: column; }
+.chat .log { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 14px 16px; display: flex; flex-direction: column; }
+.chat .log > * { flex: none; align-self: flex-start; }
+.chat .log > .mine { align-self: flex-end; }
+.chat .log > small { max-width: 88%; }
+.write { flex: none; padding: 10px 12px 0; background: var(--panel); }
+.write form { margin: 0; }
+.write p { margin: 4px 0; font-size: 14px; }
+.theirs.image, .plain { padding: 0; background: none; }
+.theirs.image { max-width: 75%; }
+.theirs.image .picture { margin: 0; }
+.plain { display: block; width: 100%; }
+.dots { display: flex; gap: 5px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); animation: breathe 1.2s infinite; }
+.dots i:nth-child(2) { animation-delay: .2s; }
+.dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes breathe { 50% { opacity: .3; } }
+
+.toast { position: absolute; z-index: 5; top: calc(34px + env(safe-area-inset-top)); left: 10px; right: 10px; display: grid; padding: 12px 16px; border-radius: 18px; background: #f6efe0; color: var(--ink); text-align: left; font-weight: normal; box-shadow: 0 6px 24px #000a; animation: drop .3s; }
+.toast span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes drop { from { transform: translateY(-120%); } }
+.viewer { position: absolute; inset: 0; z-index: 4; width: 100%; padding: 0; border-radius: 0; background: #000; }
+.viewer img { width: 100%; height: 100%; object-fit: contain; }
+
+.call { position: absolute; inset: 0; z-index: 6; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: calc(64px + env(safe-area-inset-top)) 22px calc(44px + env(safe-area-inset-bottom)); background: #0a1a12; text-align: center; }
+.call .backdrop { position: absolute; inset: -40px; z-index: -1; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(24px) brightness(.4); }
+.call .face { width: 132px; height: 132px; font-size: 54px; }
+.call h2 { margin: 8px 0 0; font-size: 28px; }
+.call p { margin: 0; }
+.words { flex: 0 1 auto; min-height: 0; overflow-y: auto; margin-top: 12px !important; padding: 12px 16px; border-radius: 16px; background: #0007; text-align: left; }
+.pulse { animation: breathe 1.4s infinite; }
+.call-buttons { flex: none; display: flex; justify-content: space-around; gap: 20px; width: 100%; margin-top: auto; padding-top: 16px; }
+.call-buttons button { min-width: 128px; min-height: 60px; border-radius: 30px; }
+.red { background: #c62a35; color: #fff; }
+.green { background: #1f8a3d; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .device * { animation: none !important; } }
+.theirs.image:empty { display: none; }
+.call:has(.words) .face { width: 84px; height: 84px; }
+
+/* The main screen has moved on to another game. */
+.ended { position: absolute; inset: 0; z-index: 7; display: grid; align-content: center; gap: 12px; padding: 32px; text-align: center; background: var(--bg); }
+.ended[hidden] { display: none; }

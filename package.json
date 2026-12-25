@@ -1,0 +1,20 @@
+{
+  "name": "the-san-carlos-star",
+  "private": true,
+  "description": "A Christmas mystery game for phones and one big screen",
+  "license": "SEE LICENSE IN README.md",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "dev:test": "node scripts/dev.js --test-story",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "@vercel/functions": "^4.0.8",
+    "qrcode": "^1.5.4"
+  }
+}
